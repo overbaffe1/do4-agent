@@ -1,0 +1,13 @@
+# Единый стиль переводов строк и явная типизация файлов.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.svg  text eol=lf diff=svg
+*.png  binary
+*.jpg  binary
+*.pptx binary

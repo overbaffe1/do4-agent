@@ -1,0 +1,30 @@
+# Private data, downloaded materials and user work
+/private/
+/.do4-agent/
+.env
+.env.*
+*.secret
+*cookie*
+**/cookies*.json
+*.har
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python and OS files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+Thumbs.db
+
+# Optional PNG rendering of the showcase
+/node_modules/
+/.tools-node/

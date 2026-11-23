@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "cmid": 100,
+  "attempt": 200,
+  "pages_collected": 1,
+  "collected_at_unix": 1,
+  "minimum_wait_seconds": 250,
+  "questions": [
+    {
+      "slot": 1,
+      "type": "multichoice",
+      "text": "Сколько будет два плюс два?",
+      "options": [{"text": "Четыре", "type": "radio"}, {"text": "Пять", "type": "radio"}],
+      "selects": [],
+      "media": []
+    }
+  ]
+}

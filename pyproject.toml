@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "do4-agent"
+dynamic = ["version"]
+description = "Чтение Moodle do4.pskgu.ru, снимок вопросов, план ответов и проверка формата — без отправки"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "overbaffe1" }]
+keywords = ["moodle", "education", "ai-agent", "toolkit", "do4"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Education",
+  "Natural Language :: Russian",
+]
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = ["black>=24", "ruff>=0.5"]
+
+[project.scripts]
+do4-agent = "do4_agent.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/overbaffe1/do4-agent"
+
+[tool.setuptools]
+packages = ["do4_agent"]
+
+[tool.setuptools.dynamic]
+version = { attr = "do4_agent.__version__" }
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+# Графика собирается длинными SVG-шаблонами: переносить строки нельзя.
+"tools/build-assets.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

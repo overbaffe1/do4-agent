@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "cmid": 100,
+  "attempt": 200,
+  "answers": [{"slot": 1, "selected": ["Четыре"], "note": "Арифметика: 2 + 2 = 4."}]
+}
