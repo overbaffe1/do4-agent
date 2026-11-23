@@ -58,8 +58,6 @@ tools/             — генератор графики витрины (без 
 .github/assets/    — баннеры, печати, схема и колофон (собраны из кода)
 .github/workflows/ — CI: тесты на 3.10–3.13, black/ruff, сверка графики
 pyproject.toml     — пакет do4-agent, команда do4-agent, настройки линтеров
-SECURITY.md        — как сообщить об уязвимости и что делать с утёкшим cookie
-CONTRIBUTING.md    — окружение, проверки и правила для изменений
 LICENSE            — MIT
 ```
 
@@ -99,7 +97,7 @@ do4-agent --help
 python -m unittest discover -s tests -v
 ```
 
-Тесты используют искусственные данные и не обращаются к Moodle. Стиль проверяют `black --check` и `ruff check` (настройки — в `pyproject.toml`); то же самое делает `make test` / `make style`.
+Тесты используют искусственные данные и не обращаются к Moodle. Стиль проверяют `black --check` и `ruff check` (настройки — в `pyproject.toml`).
 </details>
 
 ## Доступ к Moodle
@@ -171,7 +169,7 @@ python -m do4_agent check-plan private/questions.json private/plan.json
 python -m unittest discover -s tests -v
 ```
 
-Файлы в `private/` игнорируются Git, но не шифруются. Перед публикацией проверяйте архив и коммиты на секреты и личные материалы — подробности в [`docs/security.md`](docs/security.md) и [`SECURITY.md`](SECURITY.md). Правила для агента — [`AGENTS.md`](AGENTS.md), практика работы с тестами — [`docs/quiz-guide.md`](docs/quiz-guide.md), правила для изменений — [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Файлы в `private/` игнорируются Git, но не шифруются. Перед публикацией проверяйте архив и коммиты на секреты и личные материалы — подробности в [`docs/security.md`](docs/security.md). Правила для агента — [`AGENTS.md`](AGENTS.md), практика работы с тестами — [`docs/quiz-guide.md`](docs/quiz-guide.md).
 
 <details>
 <summary><b>Графика витрины пересобирается из кода</b></summary>
