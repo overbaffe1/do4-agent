@@ -10,8 +10,52 @@
       "slot": 1,
       "type": "multichoice",
       "text": "Сколько будет два плюс два?",
-      "options": [{"text": "Четыре", "type": "radio"}, {"text": "Пять", "type": "radio"}],
+      "options": [
+        {
+          "text": "Четыре",
+          "type": "radio",
+          "field": "q123:1_answer"
+        },
+        {
+          "text": "Пять",
+          "type": "radio",
+          "field": "q123:1_answer"
+        }
+      ],
       "selects": [],
+      "media": [],
+      "texts": []
+    },
+    {
+      "slot": 2,
+      "type": "match",
+      "text": "Сопоставьте слово и перевод",
+      "options": [],
+      "selects": [
+        {
+          "field": "q123:2_sub1",
+          "row": "Dog",
+          "options": [
+            "Кот",
+            "Собака"
+          ]
+        }
+      ],
+      "texts": [],
+      "media": []
+    },
+    {
+      "slot": 3,
+      "type": "shortanswer",
+      "text": "Сколько будет 6 × 7?",
+      "options": [],
+      "selects": [],
+      "texts": [
+        {
+          "field": "q123:3_answer",
+          "label": ""
+        }
+      ],
       "media": []
     }
   ]

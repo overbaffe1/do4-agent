@@ -79,29 +79,52 @@ def parse_questions(html: str) -> list[dict]:
         ]
         qtext = div.select_one(".qtext")
         options = []
+        prefix = f"q{match.group(1)}:{slot}_"
         for inp in div.select('input[type="radio"], input[type="checkbox"]'):
-            if inp.get("disabled") is not None:
+            name = inp.get("name", "")
+            if inp.has_attr("disabled") or not name.startswith(prefix) or "flagged" in name:
+                continue
+            if inp.get("type", "").lower() == "radio" and inp.get("value") == "-1":
                 continue
             label = _label(inp, div, inp.get("id", ""))
-            if not label:
-                # Fail closed later: an unlabeled option stays visible and cannot be
-                # chosen on a guess.
-                label = ""
-            options.append({"text": label, "type": inp.get("type", "").lower()})
+            options.append({"text": label, "type": inp.get("type", "").lower(), "field": name})
         selects = []
         for select in div.select("select"):
+            if not select.get("name", "").startswith(prefix):
+                continue
             values = [
                 clean(o.get_text(" ", strip=True))
                 for o in select.select("option")
                 if o.get("value", "") not in ("", "0")
             ]
-            selects.append({"options": values})
+            row = select.find_parent("tr")
+            row_label = (
+                clean(row.select_one(".text").get_text(" ", strip=True))
+                if row and row.select_one(".text")
+                else ""
+            )
+            selects.append({"field": select.get("name", ""), "row": row_label, "options": values})
+        texts = []
+        if "essay" not in classes:
+            for inp in div.select('input[type="text"], input[type="number"]'):
+                if inp.get("name", "").startswith(prefix) and not inp.has_attr("disabled"):
+                    texts.append(
+                        {"field": inp["name"], "label": _label(inp, div, inp.get("id", ""))}
+                    )
         media = []
-        for node in div.select("img[alt], audio, video"):
+        for node in div.select("img, audio, video"):
+            item = {"type": "image" if node.name == "img" else node.name}
             if node.name == "img":
-                media.append({"type": "image", "alt": node.get("alt", "")})
-            else:
-                media.append({"type": node.name})
+                item["alt"] = node.get("alt", "")
+            source = node.get("src") or (
+                node.select_one("source[src]").get("src") if node.select_one("source[src]") else ""
+            )
+            if source:
+                resolved = urljoin("https://do4.pskgu.ru/", source)
+                parts = urlsplit(resolved)
+                if parts.scheme == "https" and parts.hostname == "do4.pskgu.ru":
+                    item["url"] = safe_url("https://do4.pskgu.ru/", source)
+            media.append(item)
         questions.append(
             {
                 "slot": slot,
@@ -109,6 +132,7 @@ def parse_questions(html: str) -> list[dict]:
                 "text": clean(qtext.get_text(" ", strip=True)) if qtext else "",
                 "options": options,
                 "selects": selects,
+                "texts": texts,
                 "media": media,
             }
         )

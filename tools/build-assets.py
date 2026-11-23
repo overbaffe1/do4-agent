@@ -252,9 +252,9 @@ def banner(width: int, height: int, compact: bool, motion: bool, uid: str) -> st
             f'font-style="italic" fill="var(--ink-soft)">для курсов do4.pskgu.ru</text>',
             f'<path d="M {width / 2 - 84},264 L {width / 2 + 84},264" stroke="var(--line-strong)" stroke-width="1"/>',
             f'<text x="{width / 2}" y="296" text-anchor="middle" font-family="{MONO}" font-size="9.8" '
-            f'letter-spacing="1.5" fill="var(--muted)">ЧТЕНИЕ · ПЛАН · ПРОВЕРКА</text>',
+            f'letter-spacing="1.5" fill="var(--muted)">ЧТЕНИЕ · ПЛАН · START · FILL · FINISH</text>',
             f'<text x="{width / 2}" y="316" text-anchor="middle" font-family="{MONO}" font-size="9.8" '
-            f'letter-spacing="1.5" fill="var(--brass)">БЕЗ ОТПРАВКИ</text>',
+            f'letter-spacing="1.5" fill="var(--brass)">ТОЛЬКО ПО РАЗРЕШЕНИЮ</text>',
             f'<text x="{width / 2}" y="{height - 42}" text-anchor="middle" font-family="{MONO}" font-size="8.6" '
             f'letter-spacing="1.2" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ</text>',
         ]
@@ -262,7 +262,7 @@ def banner(width: int, height: int, compact: bool, motion: bool, uid: str) -> st
         body.append(dial(1012, 222, 150, uid))
         body += [
             f'<text x="72" y="104" font-family="{MONO}" font-size="11.4" letter-spacing="2.3" '
-            f'fill="var(--brass)">DO4 · MOODLE PSKGU · READ-ONLY TOOLKIT</text>',
+            f'fill="var(--brass)">DO4 · MOODLE PSKGU · AGENT TOOLKIT</text>',
             f'<text x="70" y="188" font-family="{SERIF}" font-size="78" font-weight="700" '
             f'letter-spacing="-1.6" fill="var(--ink)">do4-agent</text>',
             f'<text x="72" y="236" font-family="{SERIF}" font-size="24" font-style="italic" '
@@ -273,16 +273,16 @@ def banner(width: int, height: int, compact: bool, motion: bool, uid: str) -> st
             f'<text x="72" y="322" font-family="{MONO}" font-size="10.4" letter-spacing="1.6" '
             f'fill="var(--muted)">ЧТЕНИЕ · СНИМОК · ПЛАН · ПРОВЕРКА ФОРМАТА</text>',
             f'<text x="72" y="344" font-family="{MONO}" font-size="10.4" letter-spacing="1.6" '
-            f'fill="var(--brass)">БЕЗ ЗАПУСКА ПОПЫТОК И БЕЗ ОТПРАВКИ</text>',
+            f'fill="var(--brass)">START · FILL · FINISH — ТОЛЬКО ПО РАЗРЕШЕНИЮ</text>',
             f'<text x="72" y="392" font-family="{MONO}" font-size="9.4" letter-spacing="1.1" '
-            f'fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 15 ТЕСТОВ БЕЗ СЕТИ</text>',
+            f'fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 30 ТЕСТОВ НА МАКЕТЕ</text>',
         ]
         # Подписи-выноски вокруг астролябии.
         body += [
             f'<g font-family="{MONO}" font-size="9.2" letter-spacing="1.3" fill="var(--muted)">'
             f'<text x="820" y="86">VIEW</text>'
             f'<text x="1136" y="118">SNAPSHOT</text>'
-            f'<text x="838" y="376">CHECK-PLAN</text>'
+            f'<text x="838" y="376">FINISH</text>'
             "</g>",
             '<g stroke="var(--line-strong)" stroke-width="0.8">'
             '<path d="M 846,90 L 902,104"/><path d="M 1134,122 L 1092,140"/><path d="M 862,372 L 914,352"/>'
@@ -308,39 +308,41 @@ def pipeline_plate(x, y, w, h, code, caption, accent, dashed=False) -> str:
 
 
 def pipeline_wide() -> str:
-    w, h = 1280, 300
+    w, h = 1280, 320
     plates = [
         ("view", ("страница курса,", "раздела, теста"), "var(--brass)"),
         ("snapshot", ("вопросы открытой", "попытки (GET)"), "var(--brass)"),
         ("plan", ("черновик ответов", "с обоснованием"), "var(--teal)"),
         ("check-plan", ("формат, дырки,", "пауза 240–300 с"), "var(--teal)"),
-        ("отправка", ("только вы,", "вручную"), "var(--crimson)"),
+        ("start / fill", ("попытка и ответы", "по флагу"), "var(--violet)"),
+        ("finish", ("отправка один раз,", "проверка review"), "var(--crimson)"),
     ]
     body = [f'<rect width="{w}" height="{h}" fill="var(--bg)"/>', f"<defs>{wash_defs()}</defs>"]
     body.append(frame(w, h, 16))
-    x0, y0, pw, ph, gap = 44, 96, 212, 88, 26
+    x0, y0, pw, ph, gap = 30, 104, 182, 88, 20
     for i, (code, caption, accent) in enumerate(plates):
         x = x0 + i * (pw + gap)
-        body.append(pipeline_plate(x, y0, pw, ph, code, caption, accent, dashed=i == 4))
+        body.append(pipeline_plate(x, y0, pw, ph, code, caption, accent, dashed=i >= 5))
         if i < len(plates) - 1:
-            ax = x + pw + 4
+            ax = x + pw + 2
             body.append(
-                f'<path d="M {ax},{y0 + ph / 2} L {ax + gap - 10},{y0 + ph / 2}" stroke="var(--ink-soft)" '
+                f'<path d="M {ax},{y0 + ph / 2} L {ax + gap - 6},{y0 + ph / 2}" stroke="var(--ink-soft)" '
                 f'stroke-width="1.1" stroke-dasharray="3 4" marker-end="url(#arrow)"/>'
             )
-    # Граница набора: всё левее пятой плашки — внутри, правая — снаружи.
-    bx = x0 + 4 * (pw + gap) - gap / 2 + 4
+    # Граница: чтение и локальные файлы слева, POST-действия справа.
+    bx = x0 + 4 * (pw + gap) - gap / 2
     body += [
-        f'<path d="M {bx},{y0 - 26} L {bx},{y0 + ph + 26}" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="5 5" opacity="0.75"/>',
-        f'<text x="{bx + 10}" y="{y0 - 32}" font-family="{MONO}" font-size="9.4" letter-spacing="1.4" fill="var(--crimson)">ГРАНИЦА НАБОРА</text>',
+        f'<path d="M {bx},{y0 - 24} L {bx},{y0 + ph + 24}" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="5 5" opacity="0.75"/>',
+        f'<text x="{bx - 8}" y="{y0 - 30}" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="1.3" fill="var(--teal)">БЕЗ ЗАПИСИ</text>',
+        f'<text x="{bx + 8}" y="{y0 - 30}" font-family="{MONO}" font-size="9" letter-spacing="1.3" fill="var(--crimson)">POST · НУЖЕН ФЛАГ</text>',
+        f'<text x="{w / 2}" y="60" text-anchor="middle" font-family="{MONO}" font-size="10.2" letter-spacing="2.2" fill="var(--brass)">МАРШРУТ РАБОТЫ · СЛЕВА НАПРАВО</text>',
     ]
-    # Скобки зон.
     left_x, left_w = x0, 4 * (pw + gap) - gap
     body += [
-        f'<path d="M {left_x},{y0 + ph + 24} L {left_x},{y0 + ph + 34} L {left_x + left_w},{y0 + ph + 34} L {left_x + left_w},{y0 + ph + 24}" fill="none" stroke="var(--teal)" stroke-width="1"/>',
-        f'<text x="{left_x + left_w / 2}" y="{y0 + ph + 54}" text-anchor="middle" font-family="{MONO}" font-size="9.6" letter-spacing="1.4" fill="var(--teal)">ТОЛЬКО ЧТЕНИЕ И ЛОКАЛЬНЫЕ ФАЙЛЫ</text>',
-        f'<text x="{bx + 14}" y="{y0 + ph + 54}" font-family="{MONO}" font-size="9.6" letter-spacing="1.4" fill="var(--crimson)">ВНЕ НАБОРА</text>',
-        f'<text x="{w / 2}" y="58" text-anchor="middle" font-family="{MONO}" font-size="10.2" letter-spacing="2.2" fill="var(--brass)">МАРШРУТ РАБОТЫ · СЛЕВА НАПРАВО</text>',
+        f'<path d="M {left_x},{y0 + ph + 26} L {left_x},{y0 + ph + 36} L {left_x + left_w},{y0 + ph + 36} L {left_x + left_w},{y0 + ph + 26}" fill="none" stroke="var(--teal)" stroke-width="1"/>',
+        f'<text x="{left_x + left_w / 2}" y="{y0 + ph + 56}" text-anchor="middle" font-family="{MONO}" font-size="9.6" letter-spacing="1.4" fill="var(--teal)">ТОЛЬКО ЧТЕНИЕ И ЛОКАЛЬНЫЕ ФАЙЛЫ</text>',
+        f'<text x="{bx + (w - bx - 24) / 2}" y="{y0 + ph + 56}" text-anchor="middle" font-family="{MONO}" font-size="9.6" letter-spacing="1.4" fill="var(--crimson)">МЕНЯЮТ MOODLE</text>',
+        f'<text x="{w / 2}" y="{h - 26}" text-anchor="middle" font-family="{MONO}" font-size="9.2" letter-spacing="1.2" fill="var(--muted)">ПАУЗА 240–300 с ПЕРЕД ЛЮБЫМ POST · ПРИ TIMEOUT СНАЧАЛА ПРОВЕРЬ MOODLE</text>',
     ]
     defs = (
         wash_defs()
@@ -349,39 +351,45 @@ def pipeline_wide() -> str:
     )
     body.insert(1, f"<defs>{defs}</defs>")
     return doc(
-        w, h, "Маршрут: view → snapshot → plan → check-plan; отправка вне набора", "\n  ".join(body)
+        w,
+        h,
+        "Маршрут: view и snapshot читают, plan и check-plan локальные; start, fill и finish меняют Moodle по флагу",
+        "\n  ".join(body),
     )
 
 
 def pipeline_tall() -> str:
-    w, h = 720, 812
+    w, h = 720, 830
     plates = [
         ("view", ("страница курса,", "раздела, теста"), "var(--brass)"),
         ("snapshot", ("вопросы открытой", "попытки (GET)"), "var(--brass)"),
         ("plan", ("черновик ответов", "с обоснованием"), "var(--teal)"),
         ("check-plan", ("формат, дырки,", "пауза 240–300 с"), "var(--teal)"),
-        ("отправка", ("только вы,", "вручную"), "var(--crimson)"),
+        ("start / fill", ("попытка и ответы", "по флагу"), "var(--violet)"),
+        ("finish", ("отправка один раз,", "проверка review"), "var(--crimson)"),
     ]
     body = [f'<rect width="{w}" height="{h}" fill="var(--bg)"/>', f"<defs>{wash_defs()}</defs>"]
     body.append(frame(w, h, 16))
     body.append(
-        f'<text x="{w / 2}" y="62" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2.1" fill="var(--brass)">МАРШРУТ РАБОТЫ</text>'
+        f'<text x="{w / 2}" y="58" text-anchor="middle" font-family="{MONO}" font-size="10" '
+        f'letter-spacing="2.1" fill="var(--brass)">МАРШРУТ РАБОТЫ</text>'
     )
-    x0, pw, ph = 70, 580, 88
-    y_start, step = 96, 140
+    x0, pw, ph = 70, 580, 82
+    y_start, step = 86, 118
     for i, (code, caption, accent) in enumerate(plates):
         y = y_start + i * step
-        body.append(pipeline_plate(x0, y, pw, ph, code, caption, accent, dashed=i == 4))
+        body.append(pipeline_plate(x0, y, pw, ph, code, caption, accent, dashed=i >= 5))
         if i < len(plates) - 1:
             body.append(
-                f'<path d="M {x0 + pw / 2},{y + ph + 6} L {x0 + pw / 2},{y + step - 10}" stroke="var(--ink-soft)" '
+                f'<path d="M {x0 + pw / 2},{y + ph + 4} L {x0 + pw / 2},{y + step - 8}" stroke="var(--ink-soft)" '
                 f'stroke-width="1.1" stroke-dasharray="3 4" marker-end="url(#arrow)"/>'
             )
-    by = y_start + 4 * step - 26
+    by = y_start + 4 * step - 22
     body += [
-        f'<path d="M {x0 - 14},{by} L {x0 + pw + 14},{by}" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="5 5" opacity="0.75"/>',
-        f'<text x="{x0 + pw + 10}" y="{by - 8}" text-anchor="end" font-family="{MONO}" font-size="9.2" letter-spacing="1.3" fill="var(--crimson)">ГРАНИЦА НАБОРА</text>',
-        f'<text x="{w / 2}" y="{h - 44}" text-anchor="middle" font-family="{MONO}" font-size="9.2" letter-spacing="1.3" fill="var(--teal)">ВНУТРИ: ТОЛЬКО ЧТЕНИЕ И ЛОКАЛЬНЫЕ ФАЙЛЫ</text>',
+        f'<path d="M {x0},{by} L {x0 + pw},{by}" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="5 5" opacity="0.75"/>',
+        f'<text x="{x0}" y="{by - 8}" font-family="{MONO}" font-size="9" letter-spacing="1.2" fill="var(--teal)">БЕЗ ЗАПИСИ</text>',
+        f'<text x="{x0 + pw}" y="{by - 8}" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="1.2" fill="var(--crimson)">POST · НУЖЕН ФЛАГ</text>',
+        f'<text x="{w / 2}" y="{h - 22}" text-anchor="middle" font-family="{MONO}" font-size="9.2" letter-spacing="1.3" fill="var(--crimson)">start · fill · finish МЕНЯЮТ MOODLE · ПАУЗА 240–300 с</text>',
     ]
     defs = (
         wash_defs()
@@ -390,7 +398,10 @@ def pipeline_tall() -> str:
     )
     body.insert(1, f"<defs>{defs}</defs>")
     return doc(
-        w, h, "Маршрут: view → snapshot → plan → check-plan; отправка вне набора", "\n  ".join(body)
+        w,
+        h,
+        "Маршрут: view и snapshot читают, plan и check-plan локальные; start, fill и finish меняют Moodle по флагу",
+        "\n  ".join(body),
     )
 
 
@@ -462,7 +473,7 @@ def signature() -> str:
     Читать курс, а не угадывать ответы.
   </text>
   <text x="{w / 2}" y="82" text-anchor="middle" font-family="{MONO}" font-size="9.4" letter-spacing="2.2" fill="var(--muted)">
-    DO4-AGENT · ИНСТРУКЦИИ + ИНСТРУМЕНТЫ · БЕЗ ОТПРАВКИ
+    DO4-AGENT · ИНСТРУКЦИИ + ИНСТРУМЕНТЫ · ПО РАЗРЕШЕНИЮ
   </text>
   <text x="{w / 2}" y="106" text-anchor="middle" font-family="{MONO}" font-size="8.6" letter-spacing="1.4" fill="var(--brass)">
     MOODLE DO4.PSKGU.RU · PYTHON 3.10+
@@ -481,14 +492,14 @@ def social() -> str:
     body.append(frame(w, h))
     body.append(dial(1006, 320, 196, "sp", labels=False))
     body += [
-        f'<text x="76" y="196" font-family="{MONO}" font-size="12" letter-spacing="2.6" fill="var(--brass)">DO4 · MOODLE PSKGU · READ-ONLY TOOLKIT</text>',
+        f'<text x="76" y="196" font-family="{MONO}" font-size="12" letter-spacing="2.6" fill="var(--brass)">DO4 · MOODLE PSKGU · AGENT TOOLKIT</text>',
         f'<text x="74" y="292" font-family="{SERIF}" font-size="84" font-weight="700" letter-spacing="-1.8" fill="var(--ink)">do4-agent</text>',
         f'<text x="76" y="344" font-family="{SERIF}" font-size="25" font-style="italic" fill="var(--ink-soft)">инструкции и Python-инструменты</text>',
         f'<text x="76" y="376" font-family="{SERIF}" font-size="25" font-style="italic" fill="var(--ink-soft)">для курсов Moodle do4.pskgu.ru</text>',
         '<path d="M 76,404 L 300,404" stroke="var(--line-strong)" stroke-width="1.1"/>',
         f'<text x="76" y="436" font-family="{MONO}" font-size="10.6" letter-spacing="1.7" fill="var(--muted)">ЧТЕНИЕ · СНИМОК · ПЛАН · ПРОВЕРКА ФОРМАТА</text>',
-        f'<text x="76" y="460" font-family="{MONO}" font-size="10.6" letter-spacing="1.7" fill="var(--brass)">БЕЗ ЗАПУСКА ПОПЫТОК И БЕЗ ОТПРАВКИ</text>',
-        f'<text x="76" y="574" font-family="{MONO}" font-size="9.8" letter-spacing="1.3" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 15 ТЕСТОВ БЕЗ СЕТИ</text>',
+        f'<text x="76" y="460" font-family="{MONO}" font-size="10.6" letter-spacing="1.7" fill="var(--brass)">START · FILL · FINISH — ТОЛЬКО ПО РАЗРЕШЕНИЮ</text>',
+        f'<text x="76" y="574" font-family="{MONO}" font-size="9.8" letter-spacing="1.3" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 30 ТЕСТОВ НА МАКЕТЕ</text>',
     ]
     body.insert(0, f"<defs>{wash_defs()}{crystal_defs('sp')}</defs>")
     return doc(
@@ -574,8 +585,9 @@ def main() -> None:
         "seal-docs.svg": seal("install", "ПРАКТИКА", "docs/quiz-guide.md", "var(--brass)", "sd"),
         "signature.svg": signature(),
         "badge-python.svg": badge("python", "3.10+", "var(--brass)", "bp"),
-        "badge-tests.svg": badge("tests", "15 ok", "var(--teal)", "bt"),
-        "badge-readonly.svg": badge("отправка", "вне набора", "var(--crimson)", "br"),
+        "badge-tests.svg": badge("tests", "30 ok", "var(--teal)", "bt"),
+        "badge-flags.svg": badge("действия", "по флагу", "var(--violet)", "bf"),
+        "badge-pause.svg": badge("пауза", "240–300 с", "var(--crimson)", "bq"),
         "badge-license.svg": badge("лицензия", "MIT", "var(--violet)", "bl"),
     }
     for name, content in files.items():

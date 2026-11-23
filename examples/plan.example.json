@@ -2,5 +2,33 @@
   "schema": 1,
   "cmid": 100,
   "attempt": 200,
-  "answers": [{"slot": 1, "selected": ["Четыре"], "note": "Арифметика: 2 + 2 = 4."}]
+  "answers": [
+    {
+      "slot": 1,
+      "selected": [
+        "Четыре"
+      ],
+      "note": "Арифметика: 2 + 2 = 4.",
+      "select_answers": {},
+      "text_answers": {}
+    },
+    {
+      "slot": 2,
+      "selected": [],
+      "select_answers": {
+        "q123:2_sub1": "Собака"
+      },
+      "text_answers": {},
+      "note": "Пример перевода слова dog."
+    },
+    {
+      "slot": 3,
+      "selected": [],
+      "select_answers": {},
+      "text_answers": {
+        "q123:3_answer": "42"
+      },
+      "note": "6 × 7 = 42."
+    }
+  ]
 }
