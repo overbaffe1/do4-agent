@@ -1,4 +1,4 @@
-"""Read Moodle and prepare answer plans; intentionally contains no submission code."""
+"""Moodle reading, quiz planning, and explicit start/fill/finish operations."""
 
 from __future__ import annotations
 
@@ -9,10 +9,11 @@ import random
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from .client import ORIGIN, MoodleClient, MoodleError, validate_url
 from .parse import parse_main, parse_questions
+from .quiz import fill_answers, finish_attempt, plan_problems, remaining, start_attempt
 
 DEFAULT_COOKIE = Path.home() / ".do4-agent" / "cookie.txt"
 
@@ -131,7 +132,16 @@ def build_plan(args):
         "schema": 1,
         "cmid": snapshot_data.get("cmid"),
         "attempt": snapshot_data.get("attempt"),
-        "answers": [{"slot": q["slot"], "selected": [], "note": ""} for q in qs],
+        "answers": [
+            {
+                "slot": q["slot"],
+                "selected": [],
+                "select_answers": {s["field"]: "" for s in q.get("selects", [])},
+                "text_answers": {t["field"]: "" for t in q.get("texts", [])},
+                "note": "",
+            }
+            for q in qs
+        ],
     }
     write_json(args.output, plan)
     print(
@@ -144,61 +154,10 @@ def build_plan(args):
 def check_plan(args):
     snap = read_json(args.snapshot)
     plan = read_json(args.plan)
-    if (snap.get("cmid"), snap.get("attempt")) != (plan.get("cmid"), plan.get("attempt")):
-        raise MoodleError("План относится к другой попытке или тесту.")
-    questions = snap.get("questions", [])
-    answers = plan.get("answers", [])
-    if not isinstance(questions, list) or not isinstance(answers, list):
-        raise MoodleError("Неверный формат снимка или плана.")
-    expected = {q.get("slot") for q in questions}
-    slots = [a.get("slot") for a in answers if isinstance(a, dict)]
-    if len(slots) != len(answers) or len(slots) != len(set(slots)) or set(slots) != expected:
-        raise MoodleError("План должен содержать каждый slot ровно один раз.")
-    problems = []
-    for question, answer in (
-        (q, next(a for a in answers if a["slot"] == q["slot"])) for q in questions
-    ):
-        slot = question["slot"]
-        selected = answer.get("selected")
-        if question.get("selects") or not question.get("options"):
-            problems.append(
-                f"Вопрос {slot}: тип требует ручной проверки "
-                "(select, текст или отсутствие вариантов)."
-            )
-            continue
-        choices = [o.get("text", "") for o in question["options"]]
-        if (
-            not isinstance(selected, list)
-            or not selected
-            or not all(isinstance(x, str) and x for x in selected)
-        ):
-            problems.append(f"Вопрос {slot}: не выбран ответ.")
-            continue
-        if len(selected) != len(set(selected)):
-            problems.append(f"Вопрос {slot}: выбран одинаковый ответ несколько раз.")
-        for selection in selected:
-            count = choices.count(selection)
-            if count != 1:
-                problems.append(
-                    f"Вопрос {slot}: точный текст встречается {count} раз: {selection!r}."
-                )
-        if any(o.get("type") == "radio" for o in question["options"]) and len(selected) != 1:
-            problems.append(f"Вопрос {slot}: для radio нужен ровно один ответ.")
-        note = answer.get("note")
-        if not isinstance(note, str) or not note.strip():
-            problems.append(f"Вопрос {slot}: укажите обоснование в note.")
-    try:
-        mtime = args.snapshot.stat().st_mtime
-    except OSError as exc:
-        raise MoodleError("Снимок вопросов недоступен.") from exc
-    delay = snap.get("minimum_wait_seconds")
-    if not isinstance(delay, int) or not 240 <= delay <= 300:
-        raise MoodleError("Некорректный минимум ожидания в снимке.")
-    elapsed = max(0, time.time() - mtime)
-    remaining = max(0, int(delay - elapsed + 0.999))
+    problems = plan_problems(snap, plan)
+    seconds = remaining(args.snapshot, snap)
     print(
-        f"С момента изменения JSON: {int(elapsed)} с; "
-        f"случайный минимум: {delay} с; осталось: {remaining} с."
+        f"Случайный минимум: {snap['minimum_wait_seconds']} с; осталось: {int(seconds + .999)} с."
     )
     if problems:
         print("\n".join("⚠ " + x for x in problems))
@@ -248,7 +207,7 @@ def download(client, args):
 
 def main(argv=None):
     p = argparse.ArgumentParser(
-        description="Инструменты Moodle do4: чтение и подготовка, без отправки."
+        description="Инструменты Moodle do4: просмотр, подготовка и разрешённые действия с тестами."
     )
     p.add_argument(
         "--cookie-file", type=Path, default=Path(os.environ.get("DO4_COOKIE_FILE", DEFAULT_COOKIE))
@@ -272,6 +231,20 @@ def main(argv=None):
     dl.add_argument("url")
     dl.add_argument("--output", type=Path, required=True)
     dl.add_argument("--max-mb", type=positive, default=25)
+    start = sub.add_parser("start", help="Начать одну попытку после разрешения пользователя")
+    start.add_argument("--cmid", type=positive, required=True)
+    start.add_argument("--confirm-start", action="store_true", required=True)
+    for name, flag in [("fill", "--confirm-fill"), ("finish", "--confirm-finish")]:
+        action = sub.add_parser(
+            name, help="Сохранить ответы" if name == "fill" else "Завершить и отправить попытку"
+        )
+        action.add_argument("--snapshot", type=Path, required=True)
+        action.add_argument("--plan", type=Path, required=True)
+        action.add_argument(flag, action="store_true", required=True)
+        action.add_argument("--wait", action="store_true", help="Дождаться разрешённого времени")
+    review = sub.add_parser("review", help="Проверить результат существующей попытки")
+    review.add_argument("--cmid", type=positive, required=True)
+    review.add_argument("--attempt", type=positive, required=True)
     args = p.parse_args(argv)
     try:
         if args.command == "plan":
@@ -286,6 +259,40 @@ def main(argv=None):
             snapshot(client, args)
         elif args.command == "download":
             download(client, args)
+        elif args.command == "start":
+            print("Открыта попытка:", start_attempt(client, args.cmid))
+        elif args.command == "fill":
+            fill_answers(
+                client,
+                read_json(args.snapshot),
+                read_json(args.plan),
+                args.snapshot,
+                args.wait,
+                args.plan,
+            )
+        elif args.command == "finish":
+            finish_attempt(
+                client,
+                read_json(args.snapshot),
+                read_json(args.plan),
+                args.snapshot,
+                args.wait,
+                args.plan,
+            )
+        elif args.command == "review":
+            url = (
+                f"{ORIGIN}/mod/quiz/review.php?"
+                f'{urlencode({"attempt": args.attempt, "cmid": args.cmid})}'
+            )
+            page, final = html_get(client, url)
+            target = urlsplit(final)
+            if target.path != "/mod/quiz/review.php" or parse_qs(target.query).get("attempt") != [
+                str(args.attempt)
+            ]:
+                raise MoodleError(
+                    "Страница просмотра попытки недоступна; проверьте статус в Moodle."
+                )
+            print(parse_main(page, final)["text"])
         return 0
     except (MoodleError, OSError) as exc:
         print(f"Ошибка: {exc}", file=sys.stderr)

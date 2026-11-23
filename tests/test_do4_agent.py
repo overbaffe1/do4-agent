@@ -101,10 +101,18 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(page["links"][0]["url"], "https://do4.pskgu.ru/mod/quiz/view.php?id=10")
 
     def test_matching_and_media_are_reported(self):
-        data = '<div id="question-7-2" class="que match"><div class="qtext">Подберите <img alt="график" src="x"></div><select><option value="0">Выберите</option><option value="1">Один</option></select></div>'
+        data = '<div id="question-7-2" class="que match"><div class="qtext">Подберите <img alt="график" src="x"></div><select name="q7:2_sub0"><option value="0">Выберите</option><option value="1">Один</option></select></div>'
         q = parse_questions(data)[0]
         self.assertEqual(q["selects"][0]["options"], ["Один"])
         self.assertEqual(q["media"][0]["alt"], "график")
+
+    def test_media_url_redacts_token_and_stays_on_do4(self):
+        html = '<div id="question-7-2" class="que multichoice"><div class="qtext">Q</div><img src="/pluginfile.php/1/x.png?token=hidden&amp;forcedownload=1"><audio src="https://outside.example/audio.mp3"></audio></div>'
+        media = parse_questions(html)[0]["media"]
+        self.assertEqual(
+            media[0]["url"], "https://do4.pskgu.ru/pluginfile.php/1/x.png?forcedownload=1"
+        )
+        self.assertNotIn("url", media[1])
 
 
 class PlanTests(unittest.TestCase):

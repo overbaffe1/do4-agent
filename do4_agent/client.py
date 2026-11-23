@@ -1,4 +1,4 @@
-"""Read-only Moodle HTTP client. Credentials are never printed or returned."""
+"""Moodle HTTP client with explicit POST support. Credentials stay in memory."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ class MoodleClient:
             raise MoodleError(f"Не удалось прочитать локальный файл cookie: {cookie_file}") from exc
         self.session = requests.Session()
         self.session.headers.update(
-            {"User-Agent": "do4-agent/1.1 (student-controlled educational tool)"}
+            {"User-Agent": "do4-agent/2.0 (student-controlled educational tool)"}
         )
         for name, value in parse_cookie(text).items():
             self.session.cookies.set(name, value, domain=HOST, path="/", secure=True)
@@ -99,3 +99,47 @@ class MoodleClient:
                 raise MoodleError(f"Moodle вернул HTTP {code}.")
             return response
         raise MoodleError("Слишком много перенаправлений Moodle.")
+
+    def post(self, url: str, data: dict, *, referer: str) -> requests.Response:
+        """Send exactly one POST. Never retry; only follow 302/303 with a GET."""
+        target = validate_url(url)
+        source = validate_url(referer)
+        try:
+            response = self.session.post(
+                target,
+                data=data,
+                headers={"Referer": source},
+                timeout=self.timeout,
+                allow_redirects=False,
+            )
+        except requests.RequestException as exc:
+            raise MoodleError(
+                "POST завершился сетевой ошибкой. Результат неизвестен; "
+                "проверьте Moodle, прежде чем повторять."
+            ) from exc
+        if response.status_code in (302, 303):
+            location = response.headers.get("Location")
+            response.close()
+            if not location:
+                raise MoodleError(
+                    "После POST получен редирект без адреса; проверьте состояние Moodle."
+                )
+            try:
+                return self.get(validate_url(urljoin(target, location)))
+            except MoodleError as exc:
+                raise MoodleError(
+                    "POST мог выполниться, но подтверждение не получено. "
+                    "Проверьте Moodle перед повтором."
+                ) from exc
+        if 300 <= response.status_code < 400:
+            response.close()
+            raise MoodleError(
+                "Неоднозначное перенаправление после POST. Проверьте состояние Moodle."
+            )
+        if response.status_code >= 400:
+            status = response.status_code
+            response.close()
+            raise MoodleError(
+                f"После POST получен HTTP {status}; проверьте состояние Moodle перед повтором."
+            )
+        return response

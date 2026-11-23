@@ -183,13 +183,13 @@
     </g>
     <rect x="958.0" y="321.0" width="108.0" height="24" rx="12.0" fill="var(--bg-card)" stroke="var(--line-strong)" stroke-width="0.8"/>
     <text x="1012" y="336.6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.6" letter-spacing="0.9" fill="var(--brass)">ПАУЗА 240–300 с</text>
-  <text x="72" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="11.4" letter-spacing="2.3" fill="var(--brass)">DO4 · MOODLE PSKGU · READ-ONLY TOOLKIT</text>
+  <text x="72" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="11.4" letter-spacing="2.3" fill="var(--brass)">DO4 · MOODLE PSKGU · AGENT TOOLKIT</text>
   <text x="70" y="188" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="78" font-weight="700" letter-spacing="-1.6" fill="var(--ink)">do4-agent</text>
   <text x="72" y="236" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="24" font-style="italic" fill="var(--ink-soft)">инструкции и Python-инструменты</text>
   <text x="72" y="266" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="24" font-style="italic" fill="var(--ink-soft)">для курсов Moodle do4.pskgu.ru</text>
   <path d="M 72,292 L 292,292" stroke="var(--line-strong)" stroke-width="1.1"/>
   <text x="72" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.4" letter-spacing="1.6" fill="var(--muted)">ЧТЕНИЕ · СНИМОК · ПЛАН · ПРОВЕРКА ФОРМАТА</text>
-  <text x="72" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.4" letter-spacing="1.6" fill="var(--brass)">БЕЗ ЗАПУСКА ПОПЫТОК И БЕЗ ОТПРАВКИ</text>
-  <text x="72" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.4" letter-spacing="1.1" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 15 ТЕСТОВ БЕЗ СЕТИ</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.2" letter-spacing="1.3" fill="var(--muted)"><text x="820" y="86">VIEW</text><text x="1136" y="118">SNAPSHOT</text><text x="838" y="376">CHECK-PLAN</text></g>
+  <text x="72" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.4" letter-spacing="1.6" fill="var(--brass)">START · FILL · FINISH — ТОЛЬКО ПО РАЗРЕШЕНИЮ</text>
+  <text x="72" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.4" letter-spacing="1.1" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ · 30 ТЕСТОВ НА МАКЕТЕ</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.2" letter-spacing="1.3" fill="var(--muted)"><text x="820" y="86">VIEW</text><text x="1136" y="118">SNAPSHOT</text><text x="838" y="376">FINISH</text></g>
   <g stroke="var(--line-strong)" stroke-width="0.8"><path d="M 846,90 L 902,104"/><path d="M 1134,122 L 1092,140"/><path d="M 862,372 L 914,352"/></g></svg>

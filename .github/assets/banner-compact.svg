@@ -188,6 +188,6 @@
   <text x="380.0" y="204" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="19" font-style="italic" fill="var(--ink-soft)">инструкции и инструменты</text>
   <text x="380.0" y="230" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="19" font-style="italic" fill="var(--ink-soft)">для курсов do4.pskgu.ru</text>
   <path d="M 296.0,264 L 464.0,264" stroke="var(--line-strong)" stroke-width="1"/>
-  <text x="380.0" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.8" letter-spacing="1.5" fill="var(--muted)">ЧТЕНИЕ · ПЛАН · ПРОВЕРКА</text>
-  <text x="380.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.8" letter-spacing="1.5" fill="var(--brass)">БЕЗ ОТПРАВКИ</text>
+  <text x="380.0" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.8" letter-spacing="1.5" fill="var(--muted)">ЧТЕНИЕ · ПЛАН · START · FILL · FINISH</text>
+  <text x="380.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="9.8" letter-spacing="1.5" fill="var(--brass)">ТОЛЬКО ПО РАЗРЕШЕНИЮ</text>
   <text x="380.0" y="578" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="8.6" letter-spacing="1.2" fill="var(--muted)">PYTHON 3.10+ · COOKIE ВНЕ РЕПОЗИТОРИЯ</text></svg>
