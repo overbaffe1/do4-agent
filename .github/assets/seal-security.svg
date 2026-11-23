@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 212" width="168" height="212" role="img" aria-label="БЕЗОПАСНОСТЬ: docs/security.md">
+  <style>
+  :root {
+    --bg: #F6EFE2;
+    --bg-2: #EDE2CE;
+    --bg-card: #EFE5D4;
+    --ink: #221418;
+    --ink-soft: #5A454B;
+    --muted: #7C656A;
+    --brass: #8F5B14;
+    --brass-hi: #B8791F;
+    --brass-faint: rgba(143, 91, 20, 0.16);
+    --violet: #6D28D9;
+    --violet-hi: #7C3AED;
+    --violet-faint: rgba(109, 40, 217, 0.13);
+    --crimson: #9F1D35;
+    --crimson-faint: rgba(159, 29, 53, 0.12);
+    --teal: #0F6E66;
+    --teal-faint: rgba(15, 110, 102, 0.12);
+    --line: rgba(34, 20, 24, 0.14);
+    --line-strong: rgba(143, 91, 20, 0.36);
+    --grid: rgba(34, 20, 24, 0.05);
+    --crys-a: #E3B663;
+    --crys-b: #C2882E;
+    --crys-c: rgba(124, 58, 237, 0.86);
+    --crys-d: rgba(91, 33, 182, 0.94);
+    --node: #FFFBEB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E080D;
+      --bg-2: #180E16;
+      --bg-card: #160D15;
+      --ink: #F8F0E3;
+      --ink-soft: #CBBAB8;
+      --muted: #968186;
+      --brass: #E6BC6A;
+      --brass-hi: #F7D78E;
+      --brass-faint: rgba(230, 188, 106, 0.16);
+      --violet: #B48EFF;
+      --violet-hi: #D1B8FF;
+      --violet-faint: rgba(180, 142, 255, 0.16);
+      --crimson: #F26B83;
+      --crimson-faint: rgba(242, 107, 131, 0.14);
+      --teal: #57D1C4;
+      --teal-faint: rgba(87, 209, 196, 0.12);
+      --line: rgba(248, 240, 227, 0.12);
+      --line-strong: rgba(230, 188, 106, 0.34);
+      --grid: rgba(248, 240, 227, 0.045);
+      --crys-a: rgba(232, 194, 122, 0.92);
+      --crys-b: rgba(185, 128, 44, 0.94);
+      --crys-c: rgba(109, 55, 184, 0.84);
+      --crys-d: rgba(70, 32, 125, 0.9);
+      --node: #FFF7E0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit-a { animation: spin 96s linear infinite; }
+    .orbit-b { animation: spin 64s linear infinite reverse; }
+    .pulse { animation: pulse 7s ease-in-out infinite; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  </style>
+
+  <defs>
+    <radialGradient id="glow-ss" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--crys-a)" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="var(--crys-c)" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="var(--crys-d)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="facet-ss" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="var(--crys-a)"/>
+      <stop offset="42%" stop-color="var(--crys-b)"/>
+      <stop offset="43%" stop-color="var(--crys-c)"/>
+      <stop offset="100%" stop-color="var(--crys-d)"/>
+    </linearGradient></defs>
+  <circle cx="84" cy="116" r="62" fill="var(--bg-card)" stroke="var(--line-strong)" stroke-width="1.1"/>
+  <circle cx="84" cy="116" r="57" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+  <circle cx="84" cy="116" r="67" fill="none" stroke="var(--line-strong)" stroke-width="0.6" stroke-dasharray="1 4"/>
+  <line x1="84.00" y1="64.50" x2="84.00" y2="55.00" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="91.44" y1="59.49" x2="91.96" y2="55.52" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="98.75" y1="60.94" x2="99.79" y2="57.08" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="105.81" y1="63.34" x2="107.34" y2="59.64" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="109.75" y1="71.40" x2="114.50" y2="63.17" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="118.70" y1="70.78" x2="121.13" y2="67.61" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="124.31" y1="75.69" x2="127.13" y2="72.87" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="129.22" y1="81.30" x2="132.39" y2="78.87" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="128.60" y1="90.25" x2="136.83" y2="85.50" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="136.66" y1="94.19" x2="140.36" y2="92.66" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="139.06" y1="101.25" x2="142.92" y2="100.21" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="140.51" y1="108.56" x2="144.48" y2="108.04" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="135.50" y1="116.00" x2="145.00" y2="116.00" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="140.51" y1="123.44" x2="144.48" y2="123.96" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="139.06" y1="130.75" x2="142.92" y2="131.79" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="136.66" y1="137.81" x2="140.36" y2="139.34" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="128.60" y1="141.75" x2="136.83" y2="146.50" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="129.22" y1="150.70" x2="132.39" y2="153.13" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="124.31" y1="156.31" x2="127.13" y2="159.13" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="118.70" y1="161.22" x2="121.13" y2="164.39" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="109.75" y1="160.60" x2="114.50" y2="168.83" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="105.81" y1="168.66" x2="107.34" y2="172.36" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="98.75" y1="171.06" x2="99.79" y2="174.92" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="91.44" y1="172.51" x2="91.96" y2="176.48" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="84.00" y1="167.50" x2="84.00" y2="177.00" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="76.56" y1="172.51" x2="76.04" y2="176.48" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="69.25" y1="171.06" x2="68.21" y2="174.92" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="62.19" y1="168.66" x2="60.66" y2="172.36" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="58.25" y1="160.60" x2="53.50" y2="168.83" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="49.30" y1="161.22" x2="46.87" y2="164.39" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="43.69" y1="156.31" x2="40.87" y2="159.13" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="38.78" y1="150.70" x2="35.61" y2="153.13" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="39.40" y1="141.75" x2="31.17" y2="146.50" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="31.34" y1="137.81" x2="27.64" y2="139.34" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="28.94" y1="130.75" x2="25.08" y2="131.79" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="27.49" y1="123.44" x2="23.52" y2="123.96" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="32.50" y1="116.00" x2="23.00" y2="116.00" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="27.49" y1="108.56" x2="23.52" y2="108.04" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="28.94" y1="101.25" x2="25.08" y2="100.21" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="31.34" y1="94.19" x2="27.64" y2="92.66" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="39.40" y1="90.25" x2="31.17" y2="85.50" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="38.78" y1="81.30" x2="35.61" y2="78.87" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="43.69" y1="75.69" x2="40.87" y2="72.87" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="49.30" y1="70.78" x2="46.87" y2="67.61" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="58.25" y1="71.40" x2="53.50" y2="63.17" stroke="var(--brass)" stroke-width="1.15" stroke-linecap="round"/>
+      <line x1="62.19" y1="63.34" x2="60.66" y2="59.64" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="69.25" y1="60.94" x2="68.21" y2="57.08" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="76.56" y1="59.49" x2="76.04" y2="55.52" stroke="var(--muted)" stroke-width="0.7" stroke-linecap="round"/>
+  <g transform="translate(84, 116)">
+    <g class="orbit-a"><circle r="50" fill="none" stroke="var(--line)" stroke-width="0.6"/>
+      <circle cy="-50" r="2.4" fill="var(--crimson)"/></g>
+    
+      <rect x="-22" y="-8" width="44" height="34" rx="6" fill="none" stroke="var(--crimson)" stroke-width="1.6"/>
+      <path d="M -12,-8 L -12,-20 A 12,12 0 0 1 12,-20 L 12,-8" fill="none" stroke="var(--crimson)" stroke-width="1.6"/>
+      <circle cx="0" cy="6" r="3.4" fill="var(--crimson)"/>
+      <path d="M 0,9 L 0,17" stroke="var(--crimson)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, 'DejaVu Sans Mono', monospace" font-size="8.4" letter-spacing="2.5" fill="var(--brass)">БЕЗОПАСНОСТЬ</text>
+  <text x="84" y="200" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="10.8" fill="var(--ink-soft)">docs/security.md</text>
+</svg>

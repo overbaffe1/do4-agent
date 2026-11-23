@@ -1,0 +1,49 @@
+name: python
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Установить зависимости
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Тесты без сети
+        run: python -m unittest discover -s tests -v
+      - name: CLI отвечает
+        run: python -m do4_agent --help >/dev/null
+      - name: Пример проходит проверку формата
+        run: python -m do4_agent check-plan examples/questions.example.json examples/plan.example.json
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Установить линтеры
+        run: python -m pip install black ruff
+      - name: black
+        run: black --check --diff do4_agent tests tools
+      - name: ruff
+        run: ruff check do4_agent tests tools

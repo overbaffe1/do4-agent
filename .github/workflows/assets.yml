@@ -1,0 +1,27 @@
+name: assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Пересобрать SVG и сверить с репозиторием
+        run: |
+          python tools/build-assets.py
+          if ! git diff --quiet -- .github/assets; then
+            echo "::error::Графика в .github/assets устарела. Запустите python tools/build-assets.py"
+            git --no-pager diff --stat -- .github/assets
+            exit 1
+          fi
